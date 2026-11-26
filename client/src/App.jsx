@@ -12,7 +12,6 @@ function App() {
   const [randomCard, setRandomCard] = useState(null);
   const [sorted, setSorted] = useState(false);
 
-  // Formulário da Ficha 5
   const [name, setName] = useState("");
   const [type, setType] = useState("");
   const [attack, setAttack] = useState("");

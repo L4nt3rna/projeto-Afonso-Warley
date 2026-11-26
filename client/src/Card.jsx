@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 
 function Card({ name, type, attack }) {
@@ -5,8 +6,7 @@ function Card({ name, type, attack }) {
 
   return (
     <li>
-      <b>{name}</b> — {type}, ataque {attack}
-      {attack >= 6 && <span className="strong">forte</span>}{" "}
+      {attack >= 6 ? <b>{name}</b> : name} — {type}, ataque {attack}{" "}
       <button onClick={() => setLikes(likes + 1)}>♥ {likes}</button>
     </li>
   );
