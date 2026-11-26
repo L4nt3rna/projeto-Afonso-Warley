@@ -86,6 +86,20 @@ app.post("/api/cartas", (req, res) => {
   res.status(201).json(card);
 });
 
+app.delete("/api/cortes/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const index = cortes.findIndex((corte) => corte.id === id);
+
+  if (index === -1) {
+    return res.status(404).json({ error: "Esse corte não existe." });
+  }
+
+  cortes.splice(index, 1);
+  save();
+
+  res.status(204).end();
+});
+
 app.get("/cartas/aleatoria", (req, res) => {
   const card = cards[Math.floor(Math.random() * cards.length)];
 
