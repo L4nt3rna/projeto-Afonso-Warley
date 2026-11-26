@@ -8,8 +8,8 @@ O projeto é um codigo para mostrar e escolher diferentes cortes de carne. Cada 
 
 ### Integrantes
 
-- **Aluno 1:** [Nome: Warley Henrique Carrijo | Número: 2224128 | Turma: TGPSI24U] Feature A (Adicionar cortes).
-- **Aluno 2:** [Nome: Afonso Nunes | Número: 2224106 | Turma: TGPSI24U] Feature B (Pesquisar, filtrar e apagar cortes).
+- **Aluno 1:** Nome: Warley Henrique Carrijo | Número: 2224128 | Turma: TGPSI24U | Feature A (Adicionar cortes).
+- **Aluno 2:** Nome: Afonso Nunes | Número: 2224106 | Turma: TGPSI24U | Feature B (Pesquisar, filtrar e apagar cortes).
 
 ## 2. Como executar o projeto
 
