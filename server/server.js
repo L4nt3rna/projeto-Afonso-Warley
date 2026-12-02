@@ -1,4 +1,3 @@
-
 const express = require("express");
 const cors = require("cors");
 const fs = require("fs");
@@ -7,83 +6,28 @@ const path = require("path");
 const app = express();
 const PORT = 3000;
 
-const FILE = path.join(__dirname, "cartas.json");
+const FILE = path.join(__dirname, "cortes.json");
 
-let cards = JSON.parse(fs.readFileSync(FILE, "utf8"));
+let cortes = JSON.parse(fs.readFileSync(FILE, "utf8"));
 
 app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json());
 
-function saveCards() {
-  fs.writeFileSync(FILE, JSON.stringify(cards, null, 2));
+function save() {
+  fs.writeFileSync(FILE, JSON.stringify(cortes, null, 2));
 }
 
-function page(title, body) {
-  return `<!DOCTYPE html>
-<html lang="pt">
-  <head>
-    <meta charset="utf-8">
-    <title>${title}</title>
-  </head>
-  <body>
-    <nav>
-      <a href="/">Início</a> ·
-      <a href="/cartas">Cartas</a> ·
-      <a href="/sobre">Sobre</a> ·
-      <a href="/agora">Agora</a>
-    </nav>
-    <h1>${title}</h1>
-    ${body}
-  </body>
-</html>`;
-}
-
-app.get("/", (req, res) => {
-  res.send(page(
-    "A minha coleção",
-    `<p>Neste momento tenho <b>${cards.length}</b> cartas na coleção.</p>`
-  ));
+app.get("/api/cortes", (req, res) => {
+  res.json(cortes);
 });
 
-app.get("/sobre", (req, res) => {
-  res.send(page(
-    "Sobre",
-    `<p>Feito por <b>&lt;Warley&gt;</b>, turma &lt;TGPSI24U&gt;.</p>`
-  ));
-});
-
-app.get("/cartas", (req, res) => {
-  const items = cards
-    .map((card) => `<li><b>${card.name}</b> — ${card.type}, ataque ${card.attack}</li>`)
-    .join("");
-
-  res.send(page("Cartas", `<ul>${items}</ul>`));
-});
-
-app.get("/api/cartas", (req, res) => {
-  res.json(cards);
-});
-
-app.post("/api/cartas", (req, res) => {
-  const { name, type, attack, defense } = req.body;
-
-  if (!name || !type) {
-    return res.status(400).json({
-      error: "O nome e o tipo são obrigatórios."
-    });
+app.get("/api/cortes/aleatorio", (req, res) => {
+  if (cortes.length === 0) {
+    return res.status(404).json({ error: "Não há cortes na coleção." });
   }
 
-  const card = {
-    name,
-    type,
-    attack: Number(attack) || 0,
-    defense: Number(defense) || 0
-  };
-
-  cards.push(card);
-  saveCards();
-
-  res.status(201).json(card);
+  const corte = cortes[Math.floor(Math.random() * cortes.length)];
+  res.json(corte);
 });
 
 app.delete("/api/cortes/:id", (req, res) => {
@@ -100,31 +44,8 @@ app.delete("/api/cortes/:id", (req, res) => {
   res.status(204).end();
 });
 
-app.get("/cartas/aleatoria", (req, res) => {
-  const card = cards[Math.floor(Math.random() * cards.length)];
-
-  res.send(page(
-    "Carta aleatoria",
-    `<h2>${card.name}</h2>
-     <p>${card.type} · ataque ${card.attack} defesa ${card.defense}</p>`
-  ));
-});
-
-app.get("/agora", (req, res) => {
-  const now = new Date().toLocaleString("pt-PT", {
-    dateStyle: "long",
-    timeStyle: "medium",
-  });
-
-  res.send(page("Agora", `<p>Este pedido foi respondido a <b>${now}</b>.</p>`));
-});
-
 app.use((req, res) => {
-  res.status(404).send(page(
-    "404 — não encontrado",
-    `<p>Não existe nada em <code>${req.url}</code>.</p>
-     <p><a href="/">Voltar ao início</a></p>`
-  ));
+  res.status(404).json({ error: `Rota ${req.method} ${req.url} não existe.` });
 });
 
 app.listen(PORT, () => {
