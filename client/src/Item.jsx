@@ -1,8 +1,7 @@
-function Item({ id, nome, animal, horas, onDelete }) {
+function Item({ nome, animal, horas }) {
   return (
     <li>
-      <b>{nome}</b> — {animal}, {horas} h de preparação{" "}
-      <button onClick={() => onDelete(id)}>Apagar</button>
+      <b>{nome}</b> — {animal}, {horas} h de preparação
     </li>
   );
 }
